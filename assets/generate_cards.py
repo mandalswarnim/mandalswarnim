@@ -14,6 +14,7 @@ COLORS = {
     "Python":           "#7FA65C",
     "JavaScript":       "#C2A44B",
     "Swift":            "#B5576A",
+    "HTML":             "#8A6BB8",
 }
 
 THEMES = {
@@ -23,6 +24,13 @@ THEMES = {
 
 W, H = 400, 190
 CX, CY, RO, RI = 312, 108, 56, 33
+
+
+def size(n):
+    """Card height grows past five legend rows; the donut stays vertically centred."""
+    global H, CY
+    H = max(190, 62 + n * 26 + 12)
+    CY = (H + 26) // 2
 
 
 def donut(data, total, t):
@@ -42,6 +50,7 @@ def donut(data, total, t):
 
 
 def card(stem, title, subtitle, data, total, unit):
+    size(len(data))
     for theme, t in THEMES.items():
         rows = []
         for i, (name, v) in enumerate(data):
@@ -97,9 +106,9 @@ def header():
 header()
 
 card("languages-by-repo", "Languages by repository",
-     "Primary language across 13 public repos",
-     [("Python", 4), ("TypeScript", 3), ("Jupyter Notebook", 3), ("JavaScript", 2), ("Swift", 1)], 13, "REPOS")
+     "Primary language across 17 public repos",
+     [("TypeScript", 5), ("Python", 5), ("Jupyter Notebook", 3), ("JavaScript", 2), ("Swift", 1), ("HTML", 1)], 17, "REPOS")
 
 card("languages-by-commit", "Languages by commit",
      "Commits grouped by each repo's primary language",
-     [("TypeScript", 75), ("Python", 13), ("Swift", 12), ("Jupyter Notebook", 7), ("JavaScript", 2)], 109, "COMMITS")
+     [("TypeScript", 91), ("Python", 30), ("Swift", 12), ("Jupyter Notebook", 10), ("JavaScript", 2), ("HTML", 2)], 147, "COMMITS")
